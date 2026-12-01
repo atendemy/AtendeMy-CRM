@@ -61,6 +61,12 @@ export interface EnrollmentRow {
   pointer_id: string;
   version_id: string;
   contact_id: string;
+  /**
+   * #4191: o negócio DONO desta inscrição. `null`/ausente = inscrição de antes
+   * da coluna (ou fluxo que não declara negócio) — a guarda de cobrança trata
+   * como legado e NÃO cala o contato por falta de vínculo.
+   */
+  lead_id?: string | null;
   conversation_id: string | null;
   current_node_id: string;
   status: EnrollmentStatus;
@@ -94,6 +100,12 @@ export interface LeadFacts {
    */
   fuso?: string | null;
   lead_stage: string | null;
+  /**
+   * As etiquetas do lead — as DUAS caixas, unidas (`etiquetas-do-lead.ts`, #4586):
+   * `crm_leads.tags` (negócio) e `contacts.tags` (pessoa). A condição `tag`
+   * compara pertinência aqui, então marcar o contato — que é o que a campanha
+   * de prospecção faz com o nicho — vale tanto quanto marcar o card.
+   */
   tags: string[];
   steps_taken: number;
   /**
